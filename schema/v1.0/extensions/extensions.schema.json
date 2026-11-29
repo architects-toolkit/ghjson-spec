@@ -8,14 +8,35 @@
     "gh.button": {
       "$ref": "./gh.button.schema.json"
     },
+    "gh.cluster": {
+      "$ref": "./gh.cluster.schema.json"
+    },
     "gh.colorswatch": {
       "$ref": "./gh.colorswatch.schema.json"
+    },
+    "gh.colourwheel": {
+      "$ref": "./gh.colourwheel.schema.json"
     },
     "gh.csharp": {
       "$ref": "./gh.csharp.schema.json"
     },
+    "gh.csharpscript": {
+      "$ref": "./gh.csharpscript.schema.json"
+    },
     "gh.filepath": {
       "$ref": "./gh.filepath.schema.json"
+    },
+    "gh.galapagos": {
+      "$ref": "./gh.galapagos.schema.json"
+    },
+    "gh.genepool": {
+      "$ref": "./gh.genepool.schema.json"
+    },
+    "gh.gradient": {
+      "$ref": "./gh.gradient.schema.json"
+    },
+    "gh.graphmapper": {
+      "$ref": "./gh.graphmapper.schema.json"
     },
     "gh.ghpython": {
       "$ref": "./gh.ghpython.schema.json"
@@ -23,11 +44,17 @@
     "gh.ironpython": {
       "$ref": "./gh.ironpython.schema.json"
     },
+    "gh.legacyscript": {
+      "$ref": "./gh.legacyscript.schema.json"
+    },
     "gh.numberslider": {
       "$ref": "./gh.numberslider.schema.json"
     },
     "gh.panel": {
       "$ref": "./gh.panel.schema.json"
+    },
+    "gh.pathmapper": {
+      "$ref": "./gh.pathmapper.schema.json"
     },
     "gh.python": {
       "$ref": "./gh.python.schema.json"
@@ -44,8 +71,29 @@
     "gh.vbscript": {
       "$ref": "./gh.vbscript.schema.json"
     },
+    "human.valuelist": {
+      "$ref": "./human.valuelist.schema.json"
+    },
+    "ironbug.state": {
+      "$ref": "./ironbug.state.schema.json"
+    },
+    "karamba.state": {
+      "$ref": "./karamba.state.schema.json"
+    },
+    "metahopper.selection": {
+      "$ref": "./metahopper.selection.schema.json"
+    },
+    "octopus.solver": {
+      "$ref": "./octopus.solver.schema.json"
+    },
     "smarthopper.state": {
       "$ref": "./smarthopper.state.schema.json"
+    },
+    "urbano.state": {
+      "$ref": "./urbano.state.schema.json"
+    },
+    "wallacei.solver": {
+      "$ref": "./wallacei.solver.schema.json"
     }
   },
   "additionalProperties": {

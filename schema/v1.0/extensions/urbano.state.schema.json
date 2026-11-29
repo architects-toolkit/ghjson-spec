@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/urbano.state.schema.json",
+  "title": "GhJSON Extension: urbano.state (v1.0)",
+  "description": "Extension for the Urbano urban-analytics plugin (obfuscated .NET assembly). Two persisted surfaces are captured: (1) component-level archive string items the component's native Read() consumes — 'Persona' on ADPAbstractComponent descendants (a newline-joined activity-demand entry list) and 'AmenityCapacityData' on AmenityCapacityComponent; restore feeds exactly these items back through a sparse archive chunk passed to the native Read(), whose TryGet semantics leave all other state untouched. (2) The custom 'Value' item persisted by Urbano input parameters, keyed here by parameter name: a comma-separated list of selected option keys for the ga-family multi-select params (restored by marking entries in the param's Dictionary<string,bool> option field) or a boolean toggle for the gd-family params (restored onto the param's Boolean field). Urbano member names are obfuscation artifacts; consumers detect parameter families by field shape, not name.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "object",
+      "description": "Top-level archive string items captured verbatim from the component's Write() (e.g. \"Persona\", \"AmenityCapacityData\") and fed back verbatim through a sparse-chunk Read()",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Persisted 'Value' items of Urbano input parameters, keyed by parameter name: string for multi-select option lists (CSV of selected keys), boolean for toggle params",
+      "additionalProperties": {
+        "type": ["string", "boolean", "number", "null"]
+      }
+    }
+  },
+  "additionalProperties": false
+}

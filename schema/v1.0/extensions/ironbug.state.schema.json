@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/ironbug.state.schema.json",
+  "title": "GhJSON Extension: ironbug.state (v1.0)",
+  "description": "Extension for Ironbug components (Ironbug.Grasshopper.gha — the Ladybug Tools family OpenStudio/EnergyPlus HVAC plugin) whose Write() persists custom archive items beyond the standard GH_DocumentObject/GH_Component/GH_ActiveObject surface. Verified against Ironbug 1.22.0.0 (Ironbug.HVAC 1.22.0.0): Ironbug_Component writes 'InstanceVersion' (string) and 'IconDisplayMode' (int32, a global display preference); Ironbug_HVACComponent writes '_dupNum' (bool — the 'Duplicate Number Input' menu flag whose Read() calls AddDupParam()); Ironbug_ObjParams writes 'DataFieldSetType' (string — the IB_*_FieldSet type name that rebuilds the component's FieldSet); Ironbug_OutputParams writes '_outputFrequency' (int32 — IB_OutputVariable.TimeSteps: Hourly/Daily/Monthly/RunPeriod); Ironbug_SaveOSModel writes 'OverrideMode' (bool) and '_writeMode' (int32); Ironbug_ThermalZone writes 'IsAirTerminalPriorToZoneEquipments' and '_allowMultiAirloops' (bools); Ironbug_PlantBranches writes 'mapBranchToLoop' (bool); the VRF terminal components write '_airloop' (bool). The payload is the verbatim archive delta: non-standard scalar items under 'items' and non-standard child chunks under 'chunks', both fed back through a sparse archive chunk to the native Read(), whose TryGet semantics leave standard fields untouched. Archive item names colliding with the standard surface ('Name', 'NickName', 'Description', 'InstanceGuid', 'Hidden', 'Mutable', 'Locked', 'PrincipalIndex', 'DataComparison', …) are never emitted and never replayed — they are owned by the core pipeline. Scalar values encode by JSON type: string → gh_string, boolean → gh_bool, integer → gh_int32 (or {\"i64\": n} object form for a 64-bit integer), number → gh_double; an array marks an indexed archive item series. NOTE: Ironbug_ObjParams and Ironbug_OutputParams are IGH_VariableParameterComponent implementations whose CanInsertParameter always returns false (ObjParams.CreateParameter throws, OutputParams.CreateParameter returns null) — their variable inputs cannot be grown by the generic parameter reconcile; a compliant deserializer recreates them through the components' own field/variable APIs after the archive delta re-establishes the FieldSet.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "object",
+      "description": "Non-standard top-level archive items captured verbatim from the component's Write() — e.g. 'InstanceVersion' (string), 'IconDisplayMode'/'_outputFrequency'/'_writeMode' (int32), '_dupNum'/'OverrideMode'/'IsAirTerminalPriorToZoneEquipments'/'_allowMultiAirloops'/'mapBranchToLoop'/'_airloop' (bools), 'DataFieldSetType' (string — IB_*_FieldSet type name for Ironbug_ObjParams)",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "string", "description": "gh_string archive item" },
+          { "type": "boolean", "description": "gh_bool archive item" },
+          { "type": "integer", "description": "gh_int32 archive item" },
+          { "type": "number", "description": "gh_double archive item" },
+          {
+            "type": "object",
+            "description": "gh_int64 archive item",
+            "properties": {
+              "i64": { "type": "integer" }
+            },
+            "required": ["i64"],
+            "additionalProperties": false
+          },
+          {
+            "type": "array",
+            "description": "Indexed archive item series (item order)",
+            "items": {
+              "anyOf": [
+                { "type": "string" },
+                { "type": "boolean" },
+                { "type": "integer" },
+                { "type": "number" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "i64": { "type": "integer" }
+                  },
+                  "required": ["i64"],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 1
+          }
+        ]
+      }
+    },
+    "chunks": {
+      "type": "array",
+      "description": "Non-standard child archive chunks captured verbatim — no Ironbug component is known to persist custom child chunks in this version, but the recursive shape is reserved for forward compatibility",
+      "items": { "$ref": "#/$defs/chunk" }
+    }
+  },
+  "$defs": {
+    "chunk": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "index": { "type": "integer", "minimum": 0 },
+        "items": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              { "type": "string" },
+              { "type": "boolean" },
+              { "type": "integer" },
+              { "type": "number" },
+              {
+                "type": "object",
+                "properties": {
+                  "i64": { "type": "integer" }
+                },
+                "required": ["i64"],
+                "additionalProperties": false
+              },
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "type": "string" },
+                    { "type": "boolean" },
+                    { "type": "integer" },
+                    { "type": "number" },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "i64": { "type": "integer" }
+                      },
+                      "required": ["i64"],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "minItems": 1
+              }
+            ]
+          }
+        },
+        "chunks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/chunk" }
+        }
+      },
+      "required": ["name", "items", "chunks"],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

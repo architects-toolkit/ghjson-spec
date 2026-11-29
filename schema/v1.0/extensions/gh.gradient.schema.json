@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/gh.gradient.schema.json",
+  "title": "GhJSON Extension: gh.gradient (v1.0)",
+  "description": "Extension for GH_GradientControl gradient state (linear flag and ordered grips)",
+  "type": "object",
+  "properties": {
+    "linear": { "type": "boolean" },
+    "grips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "position": { "type": "number" },
+          "left": {
+            "type": "string",
+            "pattern": "^argb:[0-9]{1,3},[0-9]{1,3},[0-9]{1,3},[0-9]{1,3}$"
+          },
+          "right": {
+            "type": "string",
+            "pattern": "^argb:[0-9]{1,3},[0-9]{1,3},[0-9]{1,3},[0-9]{1,3}$"
+          }
+        },
+        "required": ["position", "left", "right"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["linear", "grips"],
+  "additionalProperties": false
+}

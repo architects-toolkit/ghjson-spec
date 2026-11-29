@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/gh.ghpython.schema.json",
   "title": "GhJSON Extension: gh.ghpython (v1.0)",
-  "description": "Extension for old GhPython script components (ZuiPythonComponent from GhPython.dll). Covers the generic GhPython Script component as well as Ladybug Tools, Honeybee, Dragonfly, and any other plugin that ships pre-configured ZuiPythonComponent instances. Unlike Rhino 8 script components (gh.csharp, gh.python, gh.ironpython) which implement IScriptComponent, old GhPython components do not expose that interface. Marshalling options are therefore not applicable.",
+  "description": "Extension for old GhPython script components (ZuiPythonComponent from GhPython.dll). Covers the generic GhPython Script component as well as Ladybug Tools, Honeybee, Dragonfly, and any other plugin that ships pre-configured ZuiPythonComponent instances as user objects. Unlike Rhino 8 script components (gh.csharp, gh.python, gh.ironpython) which implement IScriptComponent, old GhPython components do not expose that interface — the IScriptComponent marshalling options (avoidMarshalGuids, avoidGraftOutputs, avoidMarshalInputs) are therefore not applicable; marshalOutGuids is the ZuiPython-specific marshalling flag instead.",
   "type": "object",
   "properties": {
     "code": {
@@ -11,7 +11,27 @@
     },
     "showStandardOutput": {
       "type": "boolean",
-      "description": "Whether to show the 'out' standard output parameter (default: true)"
+      "description": "Whether to show the 'out' standard output parameter (default: true). Not applicable to ZuiPythonComponent — use hideOutput instead."
+    },
+    "hideCodeInput": {
+      "type": "boolean",
+      "description": "ZuiPythonComponent.HiddenCodeInput — whether the built-in 'code' input parameter is hidden (not registered as a parameter). Ladybug-style user objects ship with it hidden."
+    },
+    "hideOutput": {
+      "type": "boolean",
+      "description": "ZuiPythonComponent.HiddenOutOutput — whether the built-in 'out' standard output parameter is hidden (not registered as a parameter)."
+    },
+    "isAdvancedMode": {
+      "type": "boolean",
+      "description": "ZuiPythonComponent.IsAdvancedMode — advanced editor mode (shows the code input parameter and related UI)."
+    },
+    "inputIsPath": {
+      "type": "boolean",
+      "description": "ZuiPythonComponent.InputIsPath — in advanced mode, whether the code input parameter takes a file path instead of literal code."
+    },
+    "marshalOutGuids": {
+      "type": "boolean",
+      "description": "ZuiPythonComponent's output-GUID marshalling flag (native archive item 'MarshalOutGuids') — when true, output guids are marshalled rather than converted. Persisted privately by the component; not the same as the IScriptComponent avoidMarshalGuids option."
     },
     "outModifiers": {
       "type": "object",

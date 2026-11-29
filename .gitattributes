@@ -1,0 +1,4 @@
+# Normalize text files to LF in the index so schema blobs stay consistent
+# (and byte-identical to consumers' embedded snapshots) regardless of each
+# contributor's core.autocrlf setting.
+* text=auto

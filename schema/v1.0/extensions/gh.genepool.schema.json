@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/gh.genepool.schema.json",
+  "title": "GhJSON Extension: gh.genepool (v1.0)",
+  "description": "Extension for the Galapagos Gene Pool (GalapagosGeneListObject) component state: pool bounds, count, decimal places and the full ordered value list. Decimal members are emitted as numbers; the invariant-culture string form is used when a decimal cannot round-trip through a double.",
+  "type": "object",
+  "properties": {
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of entries in the gene pool"
+    },
+    "decimals": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of decimal places the pool rounds each value to"
+    },
+    "minimum": {
+      "type": ["number", "string"],
+      "description": "Inclusive lower bound (decimal; string form is invariant-culture)"
+    },
+    "maximum": {
+      "type": ["number", "string"],
+      "description": "Inclusive upper bound (decimal; string form is invariant-culture)"
+    },
+    "values": {
+      "type": "array",
+      "description": "Ordered pool values, one entry per slot; entries outside the [minimum, maximum] range are clamped on restore",
+      "items": { "type": ["number", "string"] }
+    }
+  },
+  "required": ["count", "decimals", "minimum", "maximum", "values"],
+  "additionalProperties": false
+}

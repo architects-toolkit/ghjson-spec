@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/gh.galapagos.schema.json",
+  "title": "GhJSON Extension: gh.galapagos (v1.0)",
+  "description": "Extension for the Galapagos solver component state: links to genome parameters and the fitness recipient, plus the projected GP_SolverSettings surface.",
+  "type": "object",
+  "properties": {
+    "genomes": {
+      "type": "array",
+      "description": "Component integer IDs of the gene pools / number sliders the solver drives",
+      "items": {
+        "type": "integer",
+        "description": "GhJSON component id"
+      }
+    },
+    "fitness": {
+      "type": ["integer", "null"],
+      "description": "Component integer ID of the object whose data feeds the fitness function (typically a number parameter); null when unlinked"
+    },
+    "settings": {
+      "type": "object",
+      "description": "Projected GP_SolverSettings. Absent keys restore to the plugin defaults.",
+      "properties": {
+        "solver": {
+          "type": "string",
+          "enum": ["None", "GA", "SA", "LS"],
+          "description": "Selected solver (GP_SolverSettings.SolverType)"
+        },
+        "target": {
+          "type": ["number", "string"],
+          "pattern": "^(Infinity|-Infinity|NaN)$",
+          "description": "Fitness target; the string form encodes non-finite values"
+        },
+        "threshold": {
+          "type": ["number", "string"],
+          "pattern": "^(Infinity|-Infinity|NaN)$",
+          "description": "Improvement threshold; the string form encodes non-finite values"
+        },
+        "gaInitialSize": { "type": "integer" },
+        "gaMinimumSize": { "type": "integer" },
+        "gaInitialBoost": { "type": "integer" },
+        "gaFruitlessLimit": { "type": "integer" },
+        "gaInbreedingFactor": { "type": "integer" },
+        "gaMaintainPercentage": { "type": "integer" },
+        "gaCoupling": {
+          "type": "array",
+          "description": "GA coupling strategies",
+          "items": {
+            "type": "object",
+            "properties": {
+              "algorithm": {
+                "type": "string",
+                "enum": ["isotropic", "exclusive", "biased"]
+              },
+              "bias": { "type": "integer" },
+              "inclusionFactor": { "type": "integer" }
+            },
+            "required": ["algorithm", "bias", "inclusionFactor"],
+            "additionalProperties": false
+          }
+        },
+        "gaCoalescence": {
+          "type": "array",
+          "description": "GA coalescence (crossover) strategies",
+          "items": {
+            "type": "object",
+            "properties": {
+              "algorithm": {
+                "type": "string",
+                "enum": ["crossover", "interpolate", "preference"]
+              },
+              "preferenceFactor": { "type": "integer" }
+            },
+            "required": ["algorithm", "preferenceFactor"],
+            "additionalProperties": false
+          }
+        },
+        "gaMutations": {
+          "type": "array",
+          "description": "GA mutation strategies",
+          "items": {
+            "type": "object",
+            "properties": {
+              "algorithm": {
+                "type": "string",
+                "enum": ["point", "deletion", "amplification", "reversal"]
+              },
+              "frequency": { "type": "integer" },
+              "pointRange": { "type": "integer" }
+            },
+            "required": ["algorithm", "frequency", "pointRange"],
+            "additionalProperties": false
+          }
+        },
+        "saInitialEnergy": { "type": "integer" },
+        "saEnergyDecay": {
+          "type": ["number", "string"],
+          "pattern": "^(Infinity|-Infinity|NaN)$"
+        },
+        "saDriftRate": { "type": "integer" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["genomes", "fitness"],
+  "additionalProperties": false
+}

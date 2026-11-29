@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/gh.legacyscript.schema.json",
+  "title": "GhJSON Extension: gh.legacyscript (v1.0)",
+  "description": "Extension for the legacy C# / VB Script components (ComponentLegacy*) from pre-Rhino-8 definitions",
+  "type": "object",
+  "properties": {
+    "language": {
+      "type": "string",
+      "description": "Script language marker identifying the component kind",
+      "enum": ["csharp", "vb"]
+    },
+    "source": {
+      "type": "string",
+      "description": "Main script source code"
+    },
+    "extra": {
+      "type": "string",
+      "description": "Auxiliary source code section"
+    },
+    "references": {
+      "type": "array",
+      "description": "Additional assembly references declared by the script",
+      "items": { "type": "string" }
+    }
+  },
+  "required": ["language"],
+  "additionalProperties": false
+}

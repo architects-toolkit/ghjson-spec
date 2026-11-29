@@ -34,7 +34,7 @@ GhPatch enables:
 ### 1.2 Design principles
 
 1. **Semantic identity, not paths.** Components, connections, and groups are identified by their GhJSON identity (`instanceGuid`, `id`), not by array index or JSON pointer. Reordering the components array does not invalidate a patch.
-2. **No move operations.** Component/connection/group order in the GhJSON arrays has no semantic meaning, so patches never need `move`.
+2. **No move operations.** Component and group order in the GhJSON arrays has no semantic meaning, so patches never need `move`. `connections` order does carry wire-order semantics (see specification §4.6), but operations address connections by endpoint identity rather than array index, so reordering still does not invalidate a patch.
 3. **Structured grammar.** Each entity has a small, fixed grammar (`add` / `remove` / `modify` with nested `set` / `remove` / sub-grammars), all derived from the GhJSON schema.
 4. **Conflicts at apply time, not in the patch.** A patch is a pure description of intent; the apply step is responsible for surfacing conflicts.
 5. **Schema-versioned.** A patch is tied to a specific GhJSON schema version. Cross-version patching is out of scope for `1.x`.

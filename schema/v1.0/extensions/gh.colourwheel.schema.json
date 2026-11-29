@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/gh.colourwheel.schema.json",
+  "title": "GhJSON Extension: gh.colourwheel (v1.0)",
+  "description": "Extension for the Colour Wheel component state: wheel style and every colour-grip parameter that defines the generated palette",
+  "type": "object",
+  "properties": {
+    "style": {
+      "type": "string",
+      "description": "Colour wheel style name (GH_ColourWheelStyle enum)",
+      "enum": [
+        "Monochromatic",
+        "Bichromatic",
+        "Complementary",
+        "Trichromatic",
+        "Triad",
+        "Tetrachromatic",
+        "Tetrad"
+      ]
+    },
+    "grips": {
+      "type": "array",
+      "description": "Ordered colour-grip angles in radians",
+      "items": { "type": "number" }
+    },
+    "luminance": {
+      "type": "array",
+      "description": "Luminance stops of the grip range (typically two values)",
+      "items": { "type": "number" }
+    },
+    "saturation": {
+      "type": "array",
+      "description": "Saturation stops of the grip range (typically two values)",
+      "items": { "type": "number" }
+    },
+    "ranges": {
+      "type": "array",
+      "description": "Per-grip angle ranges in radians",
+      "items": { "type": "number" }
+    }
+  },
+  "required": ["style", "grips", "luminance", "saturation", "ranges"],
+  "additionalProperties": false
+}

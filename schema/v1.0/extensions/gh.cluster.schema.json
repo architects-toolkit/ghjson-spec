@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/gh.cluster.schema.json",
+  "title": "GhJSON Extension: gh.cluster (v1.0)",
+  "description": "Extension for GH_Cluster: the embedded nested GhJSON document plus the ordered input/output hook declarations that produce the cluster's outer parameters.",
+  "type": "object",
+  "required": ["inputs", "outputs"],
+  "properties": {
+    "document": {
+      "$ref": "../ghjson.schema.json",
+      "description": "The cluster's embedded document, serialized as a full GhJSON document. Absent when the cluster content is password-protected, file-referenced but unloaded, or only the signature is declared."
+    },
+    "inputs": {
+      "$ref": "#/$defs/hookList",
+      "description": "Ordered declarations matching the cluster's outer input parameters one-to-one. Entry order equals the outer parameter order (hooks sorted by pivot Y, then X, then document order)."
+    },
+    "outputs": {
+      "$ref": "#/$defs/hookList",
+      "description": "Ordered declarations matching the cluster's outer output parameters one-to-one. Entry order equals the outer parameter order (hooks sorted by pivot Y, then X, then document order)."
+    },
+    "protected": {
+      "type": "boolean",
+      "description": "True when the cluster is password-protected; 'document' is then absent and the content can neither be captured nor restored."
+    },
+    "filePath": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Referenced .gh/.ghx/.ghcluster file path when the cluster is file-referenced. Informational; when 'document' is absent consumers MAY load this file to rebuild the cluster."
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "hookList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Integer id of the hook object inside 'document'.components that produces this outer parameter."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Outer parameter display name (the hook's effective name)."
+          },
+          "nickName": {
+            "type": "string",
+            "description": "Outer parameter nickname."
+          },
+          "description": {
+            "type": "string",
+            "description": "Outer parameter description."
+          },
+          "access": {
+            "type": "string",
+            "description": "Data access mode of the outer parameter.",
+            "enum": ["item", "list", "tree"]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

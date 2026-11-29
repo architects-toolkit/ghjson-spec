@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/octopus.solver.schema.json",
+  "title": "GhJSON Extension: octopus.solver (v1.0)",
+  "description": "Extension for the Octopus (multi-objective evolutionary solver) component state: links to genome parameters and objective recipients, the gene/objective wrapper lists, and the persistent GA scalar settings. The native OctopusData chunk also stores a GZip-compressed BinaryFormatter snapshot of the GA object which is intentionally not reproduced; only the scalar whitelist and wrapper lists are captured.",
+  "type": "object",
+  "properties": {
+    "genomes": {
+      "type": "array",
+      "description": "Component integer IDs of the number sliders / gene pools the solver drives",
+      "items": {
+        "type": "integer",
+        "description": "GhJSON component id"
+      }
+    },
+    "objectives": {
+      "type": "array",
+      "description": "Component integer IDs of the objects the solver reads objectives/constraints from",
+      "items": {
+        "type": "integer",
+        "description": "GhJSON component id"
+      }
+    },
+    "settings": {
+      "type": "object",
+      "description": "Persistent scalar settings of the underlying GA object (present only when a GA snapshot was captured). Absent keys restore to the plugin defaults.",
+      "properties": {
+        "gaType": { "type": "integer" },
+        "fitnessType": { "type": "integer" },
+        "hypeMatingType": { "type": "integer" },
+        "problemType": { "type": "integer" },
+        "bound": { "type": "number" },
+        "nrOfSamples": { "type": "integer" },
+        "populationSize": { "type": "integer" },
+        "archiveSize": { "type": "integer" },
+        "generations": { "type": "integer" },
+        "crossoverRate": { "type": "number" },
+        "elitism": { "type": "number" },
+        "mutationRate": { "type": "number" },
+        "mutationProbability": { "type": "number" },
+        "mutationType": { "type": "integer" },
+        "etaMutation": { "type": "number" },
+        "etaRecombination": { "type": "number" },
+        "individualMutationProbability": { "type": "number" },
+        "individualRecombinationProbability": { "type": "number" },
+        "variableMutationProbability": { "type": "number" },
+        "variableRecombinationProbability": { "type": "number" },
+        "variableSwapProbability": { "type": "number" },
+        "useSymmetricRecombination": { "type": "integer" },
+        "tournamentSize": { "type": "integer" },
+        "timeLimitPerSolution": { "type": "integer" },
+        "updateInterval": { "type": "number" },
+        "keepExtremes": { "type": "boolean" },
+        "dynamicSeeding": { "type": "boolean" },
+        "diversifyParameters": { "type": "boolean" },
+        "autoAdaptR": { "type": "boolean" },
+        "baFastTruncation": { "type": "boolean" },
+        "fillByRandomTries": { "type": "boolean" },
+        "singleStepping": { "type": "boolean" },
+        "runWithinNetwork": { "type": "boolean" },
+        "connectionCheck": { "type": "boolean" },
+        "minimizeRhinoOnStart": { "type": "boolean" },
+        "modifyViewportBkgrd": { "type": "boolean" },
+        "weightPrefered": { "type": "number" },
+        "discrepancyFactor": { "type": "number" },
+        "sensitivityFrom": { "type": "integer" },
+        "sensitivityTo": { "type": "integer" },
+        "recordHistoryInterval": { "type": "integer" },
+        "writeHistoryInterval": { "type": "integer" },
+        "noOfHistorySolutions": { "type": "integer" },
+        "historyDirectory": { "type": "string" },
+        "exportFrom": { "type": "integer" },
+        "exportTo": { "type": "integer" },
+        "exportFront": { "type": "boolean" },
+        "exportGeneration": { "type": "boolean" },
+        "exportNonFront": { "type": "boolean" },
+        "exportObjectives": { "type": "boolean" },
+        "exportParameters": { "type": "boolean" },
+        "archiveFromJustParetosWithTruncation": { "type": "integer" },
+        "archiveFromParetosPlusFittestAdded": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "genomeSettings": {
+      "type": "array",
+      "description": "Per-genome GHGA_ParameterWrapper entries, in GA.Inputs order",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": ["integer", "null"],
+            "description": "Component integer ID of the linked genome object; null marks a dropped link"
+          },
+          "paramType": {
+            "type": "integer",
+            "description": "Wrapper kind: 0 = number slider, 1 = gene pool"
+          },
+          "poolIndex": {
+            "type": "integer",
+            "description": "Gene pool index within the linked object (-1 for sliders)"
+          },
+          "name": { "type": "string" },
+          "modify": { "type": "boolean" },
+          "minSlider": { "type": "number" },
+          "maxSlider": { "type": "number" },
+          "minSliderSet": { "type": "number" },
+          "maxSliderSet": { "type": "number" },
+          "value": { "type": "number" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "objectiveSettings": {
+      "type": "array",
+      "description": "Per-objective GHGA_NumParameters entries, in GA.Outputs order; pseudo-objectives carry a null id",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": ["integer", "null"],
+            "description": "Component integer ID of the linked objective object; null marks a pseudo-objective or dropped link"
+          },
+          "objType": {
+            "type": "string",
+            "enum": ["GH", "GeneticSimilarity", "GeneticDiversity"],
+            "description": "Objective kind (GHGA_NumParameters.ObjectiveType)"
+          },
+          "name": { "type": "string" },
+          "givenName": { "type": "string" },
+          "listIndex": { "type": "integer" },
+          "canvasName": { "type": "string" },
+          "checkMax": { "type": "boolean" },
+          "maxVal": { "type": "number" },
+          "forceDiversity": { "type": "boolean" },
+          "modify": { "type": "boolean" },
+          "showOnAxes": {
+            "type": "array",
+            "description": "Parallel-coordinate axis visibility flags (axes 1-5)",
+            "items": { "type": "boolean" },
+            "minItems": 5,
+            "maxItems": 5
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["genomes", "objectives"],
+  "additionalProperties": false
+}
