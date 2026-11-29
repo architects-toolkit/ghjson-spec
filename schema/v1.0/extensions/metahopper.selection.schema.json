@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/metahopper.selection.schema.json",
+  "title": "GhJSON Extension: metahopper.selection (v1.0)",
+  "description": "Extension for MetaHopper select-button components (the MetaHopper.MH_SelectButtonComponent family: Bake Object, Get Selected Objects, Enable/Disable, Hide/Show, Move, Rename, Set Group, Set Panel, Set Scribble, Set Sketch, Expire Object, Label Groups, Best Practicizer, Control Wire Display). The only persisted state is the ordered list of canvas objects the component acts on, which the native archive stores as Object[i]/ObjectCount/AllObjects GUID items; GhJSON serializes them as document-local component ids resolved in a post-placement pass.",
+  "type": "object",
+  "properties": {
+    "selection": {
+      "type": "array",
+      "description": "Component integer IDs of the canvas objects held in the component's selection — active objects first, then inactive, mirroring the native union",
+      "items": {
+        "type": "integer",
+        "description": "GhJSON component id"
+      }
+    }
+  },
+  "required": ["selection"],
+  "additionalProperties": false
+}

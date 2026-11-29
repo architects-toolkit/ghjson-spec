@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/gh.graphmapper.schema.json",
+  "title": "GhJSON Extension: gh.graphmapper (v1.0)",
+  "description": "Extension for GH_GraphMapper graph state (graph type, X/Y domains, grip lock, native archive parameters)",
+  "$defs": {
+    "parameterChunk": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "index": { "type": "integer", "minimum": 0 },
+        "items": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "number" },
+              {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 1
+              }
+            ]
+          }
+        },
+        "chunks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/parameterChunk" }
+        }
+      },
+      "required": ["name", "items", "chunks"],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "graphType": {
+      "type": "string",
+      "enum": [
+        "linear",
+        "bezier",
+        "sine",
+        "double-sine",
+        "conic",
+        "gaussian",
+        "parabola",
+        "perlin",
+        "power",
+        "sinc",
+        "square-root"
+      ]
+    },
+    "xDomain": {
+      "type": "string",
+      "pattern": "^interval:"
+    },
+    "yDomain": {
+      "type": "string",
+      "pattern": "^interval:"
+    },
+    "lockGrips": {
+      "type": "boolean"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "number" },
+              {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 1
+              }
+            ]
+          }
+        },
+        "chunks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/parameterChunk" }
+        }
+      },
+      "required": ["items", "chunks"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["graphType", "xDomain", "yDomain", "lockGrips", "parameters"],
+  "additionalProperties": false
+}

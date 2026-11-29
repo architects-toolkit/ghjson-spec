@@ -7,6 +7,7 @@ Welcome to the GhJSON specification documentation.
 - [**Format Specification**](specification.md) - Complete format reference
 - [**GhPatch Specification**](ghpatch.md) - Sibling patch format for diffing and partial edits
 - [**Extensions**](extensions.md) - How to extend GhJSON safely and publish extensions
+- [**Gap Analysis & Roadmap**](gap-analysis.md) - Verified coverage gaps and prioritized support plan
 - [**JSON Schema (ghjson)**](../schema/v1.0/ghjson.schema.json) - Machine-readable schema for documents
 - [**JSON Schema (ghpatch)**](../schema/v1.0/ghpatch.schema.json) - Machine-readable schema for patches
 

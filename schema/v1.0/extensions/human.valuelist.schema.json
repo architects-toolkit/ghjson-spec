@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/human.valuelist.schema.json",
+  "title": "GhJSON Extension: human.valuelist (v1.0)",
+  "description": "Extension for the third-party Human plugin's own value-list parameter objects (Human.GH_ValueList and the deprecated Human.Deprecated.GH_ValueList_old in human.gha). The native archive stores a list mode plus the ordered item list — a Name and Expression per item, with per-item Selected flags on the current type and a single ListIndex selection on the deprecated variant.",
+  "type": "object",
+  "properties": {
+    "listMode": {
+      "type": "string",
+      "description": "Grasshopper.Kernel.Special.GH_ValueListMode enum name (the same enum the native Value List uses — CheckList, DropDownList, RadioButtons, etc.)"
+    },
+    "selectedIndex": {
+      "type": ["integer", "null"],
+      "description": "Single-selection index persisted only by the deprecated GH_ValueList_old variant (its native 'ListIndex' item). Omitted or null on the current GH_ValueList, which carries per-item Selected flags instead."
+    },
+    "items": {
+      "type": "array",
+      "description": "Ordered list items, matching the native 'ListItem' chunks in order",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Item display name"
+          },
+          "expression": {
+            "type": "string",
+            "description": "Item expression/value"
+          },
+          "selected": {
+            "type": "boolean",
+            "description": "Per-item selection flag on the current GH_ValueList; omitted on the deprecated GH_ValueList_old (selection is carried by selectedIndex)"
+          }
+        },
+        "required": ["name", "expression"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["listMode", "items"],
+  "additionalProperties": false
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/gh.csharpscript.schema.json",
+  "title": "GhJSON Extension: gh.csharpscript (v1.0)",
+  "description": "Extension for the classic C# Script component state (pre-Rhino-8 editor still shipped for backward compatibility)",
+  "type": "object",
+  "properties": {
+    "csCode": {
+      "type": "object",
+      "description": "C# script code sections",
+      "properties": {
+        "imports": {
+          "type": "string",
+          "description": "Import statements section"
+        },
+        "script": {
+          "type": "string",
+          "description": "Main script code"
+        },
+        "additional": {
+          "type": "string",
+          "description": "Additional code section"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["csCode"],
+  "additionalProperties": false
+}

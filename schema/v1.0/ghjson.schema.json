@@ -26,7 +26,7 @@
     },
     "connections": {
       "type": "array",
-      "description": "List of all connections (wires) between component parameters. Endpoints reference components declared in this document by their id values.",
+      "description": "List of all connections (wires) between component parameters. Endpoints reference components declared in this document by their id values. Producers MUST emit this array ordered by destination endpoint (to.id, then to.paramIndex) and, within each destination parameter, by the source's position in that parameter's wire order — the order Grasshopper merges multi-source inputs. Consumers that replay the array in document order therefore rebuild the same wire order.",
       "items": {
         "$ref": "#/$defs/connectionData"
       }
@@ -92,9 +92,38 @@
         },
         "dependencies": {
           "type": "array",
-          "description": "List of required plugin dependencies.",
+          "description": "List of required plugin dependencies. Entries are Grasshopper library names (GH_AssemblyInfo.Name) that serve the document's components; core libraries are excluded.",
           "items": {
             "type": "string"
+          }
+        },
+        "unresolvedDependencies": {
+          "type": "array",
+          "description": "Component types whose owning library could not be resolved at capture time. The document still needs a plugin to provide them, but the producing environment could not name it.",
+          "items": {
+            "type": "object",
+            "required": ["componentGuid"],
+            "properties": {
+              "componentGuid": {
+                "type": "string",
+                "format": "uuid",
+                "description": "The component type GUID that could not be attributed to a library."
+              },
+              "name": {
+                "type": "string",
+                "description": "Display name of one component instance carrying the unresolved GUID, for human context only."
+              },
+              "source": {
+                "type": "string",
+                "description": "Why attribution failed: 'unresolved' when no registered proxy serves the GUID, 'userobject' when a user-object proxy does.",
+                "enum": ["unresolved", "userobject"]
+              },
+              "family": {
+                "type": "string",
+                "description": "Best-effort product-family hint for the missing dependency, derived from the unserved proxy (the user object's declared category, or its containing product folder). Lets consumers tell the user which package to install without inventing a library name."
+              }
+            },
+            "additionalProperties": false
           }
         },
         "componentCount": {
@@ -353,6 +382,11 @@
         "isUnitized": {
           "type": "boolean",
           "description": "Whether to unitize vectors (Param_Vector only)."
+        },
+        "wireDisplay": {
+          "type": "string",
+          "description": "Wire display mode for wires attached to the parameter.",
+          "enum": ["default", "faint", "hidden"]
         },
         "internalizedData": {
           "description": "Internalized data for the parameter.",

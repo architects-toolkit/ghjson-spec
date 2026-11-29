@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architects-toolkit.github.io/ghjson-spec/schema/v1.0/extensions/wallacei.solver.schema.json",
+  "title": "GhJSON Extension: wallacei.solver (v1.0)",
+  "description": "Extension for the Wallacei X evolutionary engine component (componentGuid 31c3b95d-be66-41aa-9219-9fda28c0b847, Wallacei_7WIP.gha — an obfuscated .NET assembly, so member-level contracts are impossible). The component's own Write() persists its state as eight top-level archive items — seven CSV strings ('allFitness', 'allFrontIdx', 'allGenomes', 'curFrontIdx', 'curFrontIdxSave', 'popGen', 'total') carrying run results and counters, plus the 'wlcDone' boolean marking a run-completed component — captured verbatim under 'items' and fed back verbatim through a sparse archive chunk passed to the native Read(), whose TryGet semantics leave all other state untouched. Gene links are intentionally absent: the solver's slider/genepool associations are not persisted in the archive at all — Wallacei re-establishes them through the wired 'Genes' input parameter and the 'wlc_' nickname convention, both covered by baseline machinery. Keys outside the verified set are ignored on restore with a diagnostic.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "object",
+      "description": "Top-level archive items captured verbatim from the component's Write() and fed back verbatim through a sparse-chunk Read(). Known keys: 'allFitness', 'allFrontIdx', 'allGenomes', 'curFrontIdx', 'curFrontIdxSave', 'popGen', 'total' (CSV strings of run results/counters — may be large for long runs; faithful capture mirrors what .gh stores) and 'wlcDone' (boolean run-completed flag).",
+      "properties": {
+        "allFitness": { "type": "string" },
+        "allFrontIdx": { "type": "string" },
+        "allGenomes": { "type": "string" },
+        "curFrontIdx": { "type": "string" },
+        "curFrontIdxSave": { "type": "string" },
+        "popGen": { "type": "string" },
+        "total": { "type": "string" },
+        "wlcDone": { "type": "boolean" }
+      },
+      "additionalProperties": {
+        "type": ["string", "boolean", "integer", "number"]
+      }
+    }
+  },
+  "required": ["items"],
+  "additionalProperties": false
+}
